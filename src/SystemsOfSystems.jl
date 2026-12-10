@@ -48,6 +48,9 @@ export CleanupErrors
 public AbstractCleanupError, CleanupError, CleanupErrorSummary,
     cleanup_context, cleanup_details
 
+# Error display
+export ErrorReports
+
 # Garbage collection
 export GCPolicies
 public AutomaticGC, NoGCInTheLoop, MinorGCInTheLoop
@@ -87,6 +90,8 @@ using .Samplers
 
 include("LoggingPolicies.jl")
 using .LoggingPolicies
+
+include("ErrorReports.jl")
 
 include("TerminationReasons.jl")
 using .TerminationReasons
@@ -711,7 +716,7 @@ function try_to_close_resource(resource, payload, context = string(resource))
         trace = catch_backtrace()
         @error(
             "Failed to close resource = $context. Continuing...",
-            exception = (err, trace),
+            exception = ErrorReports.ErrorReport(err, trace),
         )
         return CleanupError("resource $context", err, stacktrace(trace))
     end
@@ -1606,10 +1611,14 @@ function close_hooks(hooks, t_end, final_model)
             Hooks.close_hook!(hook, t_end, final_model)
         catch err
             trace = catch_backtrace()
-            @error "Failed to close hook = $hook. Continuing..." exception = (err, trace)
             index = length(hooks) - offset + 1
+            context = "hook $index ($(nameof(typeof(hook))))"
+            @error(
+                "Failed to close $context. Continuing...",
+                exception = ErrorReports.ErrorReport(err, trace),
+            )
             push!(errors, CleanupError(
-                "hook $index ($(typeof(hook)))", err, stacktrace(trace),
+                context, err, stacktrace(trace),
             ))
         end
     end
@@ -1822,7 +1831,10 @@ function loop!(runtime)
             # Otherwise, we'll record the exception and then end the loop and move forward
             # with teardown.
             trace = catch_backtrace()
-            @error "The simulation encountered an error." exception = (err, trace)
+            @error(
+                "The simulation encountered an error.",
+                exception = ErrorReports.ErrorReport(err, trace),
+            )
             stop = EncounteredError(float(t_completed), err, stacktrace(trace))
 
         end

@@ -314,7 +314,28 @@ SystemsOfSystems.cleanup_context
 SystemsOfSystems.cleanup_details
 ```
 
-### Reference
+## Reading Errors
+
+When model code throws an exception, the console report abbreviates deeply nested type parameters with `{…}`. Function names, stack frames, and source locations remain visible. The same formatting is used by `details(history.stop)` and `cleanup_details`, keeping portable summaries readable too.
+
+A live `EncounteredError` still retains the original exception and backtrace. We can print the full diagnostic when those type parameters are needed:
+
+```julia
+using SystemsOfSystems: ErrorReports
+
+ErrorReports.show_error(stdout, history.stop.exception, history.stop.trace; full = true)
+```
+
+The same call works with a live cleanup error's `exception` and `trace`. Saved histories retain readable diagnostic text, rather than reconstructing these process-local objects, so full reports should be printed or saved before discarding the live history.
+
+Applications reporting their own caught errors can use `ErrorReports.show_error(io, exception, trace)` directly, or attach `ErrorReports.ErrorReport(exception, trace)` as an `@error` log's `exception` value. The wrapper preserves both original objects for custom loggers and does not change the application's logger configuration.
+
+```@docs
+SystemsOfSystems.ErrorReports.show_error
+SystemsOfSystems.ErrorReports.ErrorReport
+```
+
+## Reference
 
 ```@docs
 SystemsOfSystems.AbstractTerminationReason

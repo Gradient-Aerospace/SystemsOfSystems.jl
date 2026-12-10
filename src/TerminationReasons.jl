@@ -6,6 +6,7 @@ export AbstractTerminationReason, AbstractStopReason, AbstractFailureReason,
     EncounteredError, TerminationSummary
 
 using ..SystemsOfSystems: ExactTime, Hooks
+using ..ErrorReports: show_error
 
 # Abstract types
 
@@ -128,7 +129,7 @@ struct EncounteredError <: AbstractFailureReason
     trace::Any
 end
 describe(::EncounteredError) = "The sim experienced an error."
-details(stop::EncounteredError) = sprint(showerror, stop.exception, stop.trace)
+details(stop::EncounteredError) = sprint(show_error, stop.exception, stop.trace)
 
 # A portable termination reason that represents the full API.
 

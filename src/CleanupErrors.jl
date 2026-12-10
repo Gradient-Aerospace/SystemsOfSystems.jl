@@ -2,6 +2,8 @@ module CleanupErrors
 
 export AbstractCleanupError, CleanupError, CleanupErrorSummary, cleanup_context, cleanup_details
 
+using ..ErrorReports: show_error
+
 """
 A failure while closing a hook or resource. Custom errors implement `cleanup_context`
 and `cleanup_details`, returning strings that identify the context and describe the failure.
@@ -34,7 +36,7 @@ struct CleanupError <: AbstractCleanupError
     trace::Any
 end
 cleanup_context(err::CleanupError) = err.context
-cleanup_details(err::CleanupError) = sprint(showerror, err.exception, err.trace)
+cleanup_details(err::CleanupError) = sprint(show_error, err.exception, err.trace)
 
 """
     CleanupErrorSummary(err::AbstractCleanupError)
