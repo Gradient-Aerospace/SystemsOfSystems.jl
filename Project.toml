@@ -13,6 +13,7 @@ OrderedCollections = "bac558e1-5e72-5ebc-8fee-abe8a469f55d"
 ProgressMeter = "92933f4c-e287-5a05-a399-4b506db050ca"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+TypeAbbreviatedErrors = "1df74ea5-a23c-4d6f-b91d-f332f9bb1925"
 
 [weakdeps]
 HDF5 = "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
@@ -33,9 +34,13 @@ OrderedCollections = "1.8.1, 2.0"
 ProgressMeter = "1.11.0"
 Random = "1.11.0"
 Serialization = "1.11.0"
+TypeAbbreviatedErrors = "0.1"
 julia = "1.12"
 
 [extras]
 HDF5 = "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
 HDF5Vectors = "7098961b-d60d-42aa-8832-e11a9f96377b"
 Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
+
+[sources]
+TypeAbbreviatedErrors = {rev = "d6505b8c890b1ecd9af718bbf81efef0a4e926a0", url = "https://github.com/Gradient-Aerospace/TypeAbbreviatedErrors.jl.git"}

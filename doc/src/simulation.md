@@ -314,7 +314,21 @@ SystemsOfSystems.cleanup_context
 SystemsOfSystems.cleanup_details
 ```
 
-### Reference
+## Reading Errors
+
+When model code throws an exception, the console report abbreviates deeply nested type parameters with `{…}`. Function names, stack frames, and source locations remain visible. The same formatting is used by `details(history.stop)` and `cleanup_details`, keeping portable summaries readable too.
+
+A live `EncounteredError` still retains the original exception and backtrace. We can print the full diagnostic when those type parameters are needed:
+
+```julia
+showerror(stdout, history.stop.exception, history.stop.trace)
+```
+
+The same call works with a live cleanup error's `exception` and `trace`. Saved histories retain readable diagnostic text, rather than reconstructing these process-local objects, so full reports should be printed or saved before discarding the live history.
+
+Error formatting is provided by [TypeAbbreviatedErrors.jl](https://github.com/Gradient-Aerospace/TypeAbbreviatedErrors.jl). Applications can use that package directly to report their own caught exceptions or attach abbreviated reports to ordinary log messages.
+
+## Reference
 
 ```@docs
 SystemsOfSystems.AbstractTerminationReason

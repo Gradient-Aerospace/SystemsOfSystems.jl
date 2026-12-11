@@ -1,5 +1,11 @@
 # SystemsOfSystems Change Log
 
+## Unreleased
+
+### Non-Breaking
+
+* Changed error handling to use abbreviated type parameters in long stack traces to keep stack traces manageably short.
+
 ## v1.2.0
 
 ### Non-Breaking
