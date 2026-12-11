@@ -6,7 +6,7 @@ export AbstractTerminationReason, AbstractStopReason, AbstractFailureReason,
     EncounteredError, TerminationSummary
 
 using ..SystemsOfSystems: ExactTime, Hooks
-using ..ErrorReports: show_error
+using TypeAbbreviatedErrors: show_error
 
 # Abstract types
 

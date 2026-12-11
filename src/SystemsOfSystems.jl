@@ -48,9 +48,6 @@ export CleanupErrors
 public AbstractCleanupError, CleanupError, CleanupErrorSummary,
     cleanup_context, cleanup_details
 
-# Error display
-export ErrorReports
-
 # Garbage collection
 export GCPolicies
 public AutomaticGC, NoGCInTheLoop, MinorGCInTheLoop
@@ -63,6 +60,7 @@ public normalized_scalar_error, normalized_variable_error
 ################
 
 using Dimensions: eachdim
+using TypeAbbreviatedErrors: ErrorReport
 using Random: Xoshiro, randn
 
 include("SimulationTimes.jl")
@@ -90,8 +88,6 @@ using .Samplers
 
 include("LoggingPolicies.jl")
 using .LoggingPolicies
-
-include("ErrorReports.jl")
 
 include("TerminationReasons.jl")
 using .TerminationReasons
@@ -716,7 +712,7 @@ function try_to_close_resource(resource, payload, context = string(resource))
         trace = catch_backtrace()
         @error(
             "Failed to close resource = $context. Continuing...",
-            exception = ErrorReports.ErrorReport(err, trace),
+            exception = ErrorReport(err, trace),
         )
         return CleanupError("resource $context", err, stacktrace(trace))
     end
@@ -1615,7 +1611,7 @@ function close_hooks(hooks, t_end, final_model)
             context = "hook $index ($(nameof(typeof(hook))))"
             @error(
                 "Failed to close $context. Continuing...",
-                exception = ErrorReports.ErrorReport(err, trace),
+                exception = ErrorReport(err, trace),
             )
             push!(errors, CleanupError(
                 context, err, stacktrace(trace),
@@ -1833,7 +1829,7 @@ function loop!(runtime)
             trace = catch_backtrace()
             @error(
                 "The simulation encountered an error.",
-                exception = ErrorReports.ErrorReport(err, trace),
+                exception = ErrorReport(err, trace),
             )
             stop = EncounteredError(float(t_completed), err, stacktrace(trace))
 

@@ -2,7 +2,7 @@ module CleanupErrors
 
 export AbstractCleanupError, CleanupError, CleanupErrorSummary, cleanup_context, cleanup_details
 
-using ..ErrorReports: show_error
+using TypeAbbreviatedErrors: show_error
 
 """
 A failure while closing a hook or resource. Custom errors implement `cleanup_context`
