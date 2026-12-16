@@ -34,7 +34,7 @@ public SimulationTimes, KEEP_T_NEXT, NO_T_NEXT,
 
 # TimeSeries
 export TimeSeries, SampleAndHold, LinearInterpolation, plot_ts, plot_ts!
-public AbstractTimeSeriesInterpolator, select
+public AbstractTimeSeriesInterpolator, linear_interpolation, select
 
 # Termination reasons
 export TerminationReasons
