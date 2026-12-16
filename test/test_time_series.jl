@@ -117,6 +117,35 @@ end
 
 end
 
+# This type has no arithmetic operators. Its interpolation method should be
+# sufficient for an ordinary continuous time series.
+struct Reading
+    value::Float64
+end
+
+function SystemsOfSystems.linear_interpolation(a::Reading, b::Reading, f)
+    return Reading(SystemsOfSystems.linear_interpolation(a.value, b.value, f))
+end
+
+@testset "Interpolation of structured samples" begin
+
+    @test Base.ispublic(SystemsOfSystems, :linear_interpolation)
+    readings = TimeSeries(;
+        title = "Reading", time = [2., 6.], data = [Reading(4.), Reading(12.)],
+        time_dimension = "Time" => "s", dimensions = ["Value" => ""], path = "/reading",
+    )
+    @test readings(3.) == Reading(6.)
+
+    # Explicit policies bypass the two-sample interpolation rule.
+    held = TimeSeries(;
+        title = readings.title, time = readings.time, data = readings.data,
+        time_dimension = readings.time_dimension, dimensions = readings.dimensions,
+        path = readings.path, interpolator = SampleAndHold(),
+    )
+    @test held(3.) == Reading(4.)
+
+end
+
 @testset "TimeSeries indexing" begin
 
     ts = SystemsOfSystems.TimeSeries(;

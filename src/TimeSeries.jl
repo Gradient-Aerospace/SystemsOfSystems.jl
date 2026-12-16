@@ -5,7 +5,7 @@ the name of a type it exports.
 module TimeSeriesStuff
 
 export Dimension, TimeSeries, AbstractTimeSeriesInterpolator,
-    SampleAndHold, LinearInterpolation,
+    SampleAndHold, LinearInterpolation, linear_interpolation,
     select, plot_ts, plot_ts!
 
 import Dimensions: getdim
@@ -48,9 +48,34 @@ struct SampleAndHold <: AbstractTimeSeriesInterpolator end
     LinearInterpolation()
 
 An interpolation policy that linearly interpolates between the samples on either side of
-the requested time. This is the default for continuous `TimeSeries` values.
+the requested time using [`linear_interpolation`](@ref). This is the default for
+continuous `TimeSeries` values.
 """
 struct LinearInterpolation <: AbstractTimeSeriesInterpolator end
+
+"""
+    linear_interpolation(a, b, f)
+
+Interpolates between two samples, with `f` ranging from zero at `a` to one at `b`.
+The default is `a + f * (b - a)`.
+
+A sample type can define its own method. For example, a `Measurement` type with two
+fields can interpolate each field separately.
+
+```julia
+function SystemsOfSystems.linear_interpolation(a::Measurement, b::Measurement, f)
+    return Measurement(
+        SystemsOfSystems.linear_interpolation(a.position, b.position, f),
+        SystemsOfSystems.linear_interpolation(a.velocity, b.velocity, f),
+    )
+end
+```
+
+[`LinearInterpolation`](@ref) handles the time lookup and returns exact samples
+directly. For methods that need more than the two neighboring samples, a
+`TimeSeries` can use a custom `interpolator(ts, t)`.
+"""
+linear_interpolation(a, b, f) = a + f * (b - a)
 
 # Users often think in terms of "the LinearInterpolation interpolator", so accepting either
 # `LinearInterpolation` or `LinearInterpolation()` keeps the constructor ergonomic. Custom
@@ -398,7 +423,7 @@ function (::LinearInterpolation)(ts::TimeSeries, t)
     t_next = ts.time[k_next]
     y_next = ts.data[k_next]
     fraction_from_last_to_next = (t - t_last) / (t_next - t_last)
-    return y_last + fraction_from_last_to_next * (y_next - y_last)
+    return linear_interpolation(y_last, y_next, fraction_from_last_to_next)
 end
 
 """
