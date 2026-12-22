@@ -1,6 +1,6 @@
 # SystemsOfSystems Change Log
 
-## Unreleased
+## v1.3.0
 
 ### Non-Breaking
 
