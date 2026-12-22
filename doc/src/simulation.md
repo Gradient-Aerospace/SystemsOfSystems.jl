@@ -63,6 +63,18 @@ SystemsOfSystems.Logs.ModelHistory
 SystemsOfSystems.Logs.gather_all_time_series
 ```
 
+### Between Samples
+
+We can call a time series like a function. For example, `position(2.45)` gives the position at 2.45 seconds, even if the simulation only logged samples at 2.4 and 2.5 seconds. By default a continuous series interpolates between those samples, while a discrete series holds the earlier value. At an exact sample time we get the recorded value. If several samples share that time, we get the last one.
+
+For a new sample type, we can teach `LinearInterpolation` how to combine two values by defining a method of [`SystemsOfSystems.linear_interpolation`](@ref). The time series handles the lookup and calculates the fraction of the interval that has elapsed. A method that needs additional information, such as derivatives or a wider window of samples, can supply its own callable `interpolator` when constructing the time series.
+
+```@docs
+SystemsOfSystems.LinearInterpolation
+SystemsOfSystems.linear_interpolation
+SystemsOfSystems.SampleAndHold
+```
+
 ## Stop Reasons
 
 The history returned from `simulate` includes a `stop` field which contains an `AbstractTerminationReason`, which has the following interface:
