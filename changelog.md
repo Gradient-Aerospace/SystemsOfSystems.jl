@@ -1,5 +1,12 @@
 # SystemsOfSystems Change Log
 
+## Unreleased
+
+### Non-Breaking
+
+* Added `SystemsOfSystems.linear_interpolation(a, b, f)` for sample types that need their own interpolation rule.
+* Added Orientations extension to enable spherical linear interpolation of orientations in continuous time series.
+
 ## v1.2.0
 
 ### Non-Breaking
